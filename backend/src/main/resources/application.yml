@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: hotel-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/hotel_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  security:
+    # false en prod + origines restreintes (voir SecurityConfig). true = toutes origines (dev).
+    cors:
+      allow-all: ${APP_CORS_ALLOW_ALL:true}
+    jwt:
+      secret: ${JWT_SECRET:change-me-in-env-change-me-in-env-change-me-in-env-123456}
+      # Default 8 h dev (was 1 h); override with JWT_EXPIRATION_MS
+      expiration-ms: ${JWT_EXPIRATION_MS:28800000}
+      # Jeton « mot de passe oublié » (JWT séparé, typ=pwd_reset), défaut 1 h
+      reset-expiration-ms: ${JWT_RESET_EXPIRATION_MS:3600000}
+    # true = renvoie resetTokenDev dans POST /api/auth/forgot-password (uniquement dev / démo)
+    dev-expose-reset-token: ${APP_DEV_EXPOSE_RESET_TOKEN:false}
+  seed:
+    admin:
+      # Local dev: creates admin@hotel.local if absent. Set APP_SEED_ADMIN_ENABLED=false in prod.
+      enabled: ${APP_SEED_ADMIN_ENABLED:true}
+      email: ${APP_SEED_ADMIN_EMAIL:admin@hotel.local}
+      password: ${APP_SEED_ADMIN_PASSWORD:ChangeMeDev123!}
+    extras:
+      # Si la table extra_items est vide, crée MINIBAR + PETITDEJ au démarrage.
+      enabled: ${APP_SEED_EXTRAS:true}
+    audit-bootstrap:
+      # Si audit_logs est vide, une ligne SYSTEM_READY est ajoutée (désactiver : APP_SEED_AUDIT_BOOTSTRAP=false).
+      enabled: ${APP_SEED_AUDIT_BOOTSTRAP:true}
+
+logging:
+  level:
+    org.springframework.security: INFO
