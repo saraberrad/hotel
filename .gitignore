@@ -33,3 +33,7 @@ yarn-error.log*
 *.log
 coverage/
 .nyc_output/
+
+# Médias (vidéos, photos, audio) — uniquement en local ; déposer les fichiers dans public/media/ après clone.
+frontend/public/media/*
+!frontend/public/media/.gitkeep
